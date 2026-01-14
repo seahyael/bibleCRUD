@@ -21,6 +21,9 @@ public class BibleManager {
             else if(menu == 1){
                 bibleCRUD.addScripture();
             }
+            else if (menu == 3){
+                bibleCRUD.updateFavorite();
+            }
         }
     }
 }

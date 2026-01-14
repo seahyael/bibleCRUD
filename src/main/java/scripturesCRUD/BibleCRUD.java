@@ -3,6 +3,7 @@ package scripturesCRUD;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class BibleCRUD implements ICRUD{
@@ -19,6 +20,7 @@ public class BibleCRUD implements ICRUD{
     public void listAll(){
         loadData();
         for(int i = 0; i<list.size(); i++){
+            System.out.print(i+1);
             System.out.println(list.get(i).toString());
         }
     }
@@ -32,6 +34,7 @@ public class BibleCRUD implements ICRUD{
             ResultSet rs = stmt.executeQuery(selectALl);
 
             while(rs.next()){
+                int id = rs.getInt("id");
                 String book = rs.getString("book");
                 int chapter = rs.getInt("chapter");
                 int verse = rs.getInt("verse");
@@ -39,7 +42,7 @@ public class BibleCRUD implements ICRUD{
                 boolean favorite = rs.getBoolean("favorite");
                 LocalDate added_at = rs.getDate("added_at").toLocalDate();
 
-                list.add(new Bible(book, chapter, verse, text, favorite, added_at));
+                list.add(new Bible(id ,book, chapter, verse, text, favorite, added_at));
             }
             stmt.close();
             rs.close();
@@ -85,8 +88,29 @@ public class BibleCRUD implements ICRUD{
     }
 
     @Override
-    public int update(Object obj) {
-        return 0;
+    public int update(int id) {
+        String update = "UPDATE scriptures SET favorite = NOT favorite where id = ?;";
+        int retval = 0;
+        try {
+            PreparedStatement pstmt = conn.prepareStatement(update);
+            pstmt.setLong(1, id);
+            retval = pstmt.executeUpdate();
+            pstmt.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return retval;
+    }
+
+    public void updateFavorite(){
+        listAll();
+        System.out.print("favorite 변경하고 싶은 말씀?");
+        int target = s.nextInt();
+        Bible targetScripture = list.get(target - 1);
+        int targetId = targetScripture.getId();
+
+        int result = update(targetId);
+        if(result == 0) System.out.print("update 실패");
     }
 
     @Override

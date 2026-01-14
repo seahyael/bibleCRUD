@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 
 public class Bible {
+    public int id;
     public String book;
     public int chapter;
     public int verse;
@@ -13,13 +14,22 @@ public class Bible {
 
     public Bible(){}
 
-    public Bible(String book, int chapter, int verse, String text, boolean favorite, LocalDate added_at) {
+    public Bible(int id, String book, int chapter, int verse, String text, boolean favorite, LocalDate added_at) {
+        this.id = id;
         this.book = book;
         this.chapter = chapter;
         this.verse = verse;
         this.text = text;
         this.favorite = favorite;
         this.added_at = added_at;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getBook() {
@@ -72,7 +82,7 @@ public class Bible {
 
     @Override
     public String toString(){
-        String str = book + " "
+        String str = "  " + book + " "
                 + chapter + "장 "
                 + verse  + "절 "
                 + favorite + "  "
