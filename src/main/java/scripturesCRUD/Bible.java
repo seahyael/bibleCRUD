@@ -1,16 +1,49 @@
 package scripturesCRUD;
 
+import java.time.LocalDate;
+
+
 public class Bible {
+    public String book;
     public int chapter;
     public int verse;
     public String text;
+    public boolean favorite;
+    public LocalDate added_at;
 
     public Bible(){}
 
-    public Bible(int chapter, int verse, String text) {
+    public Bible(String book, int chapter, int verse, String text, boolean favorite, LocalDate added_at) {
+        this.book = book;
         this.chapter = chapter;
         this.verse = verse;
         this.text = text;
+        this.favorite = favorite;
+        this.added_at = added_at;
+    }
+
+    public String getBook() {
+        return book;
+    }
+
+    public void setBook(String book) {
+        this.book = book;
+    }
+
+    public LocalDate getAdded_at() {
+        return added_at;
+    }
+
+    public void setAdded_at(LocalDate added_at) {
+        this.added_at = added_at;
+    }
+
+    public boolean isFavorite() {
+        return favorite;
+    }
+
+    public void setFavorite(boolean favorite) {
+        this.favorite = favorite;
     }
 
     public int getChapter() {
@@ -35,5 +68,15 @@ public class Bible {
 
     public void setText(String text) {
         this.text = text;
+    }
+
+    @Override
+    public String toString(){
+        String str = book + " "
+                + chapter + "장 "
+                + verse  + "절 "
+                + favorite + "  "
+                + added_at;
+        return str;
     }
 }
