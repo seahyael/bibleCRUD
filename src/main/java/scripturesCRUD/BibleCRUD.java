@@ -114,7 +114,29 @@ public class BibleCRUD implements ICRUD{
     }
 
     @Override
-    public int delete(Object obj) {
-        return 0;
+    public int delete(int id) {
+        int retval = 0;
+        String delete = "delete from scriptures where id = ?";
+        try {
+            PreparedStatement pstmt = conn.prepareStatement(delete);
+            pstmt.setLong(1, id);
+            retval = pstmt.executeUpdate();
+            pstmt.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return retval;
+    }
+
+    public void deleteScripture(){
+        listAll();
+        System.out.print("삭제하고 싶은 말씀?");
+        int target = s.nextInt();
+        Bible targetScripture = list.get(target - 1);
+        int targetId = targetScripture.getId();
+
+        int result = delete(targetId);
+        if(result == 0) System.out.print("delete 실패");
     }
 }

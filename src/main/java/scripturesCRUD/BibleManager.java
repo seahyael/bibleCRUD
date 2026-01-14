@@ -24,6 +24,9 @@ public class BibleManager {
             else if (menu == 3){
                 bibleCRUD.updateFavorite();
             }
+            else if(menu == 4){
+                bibleCRUD.deleteScripture();
+            }
         }
     }
 }
