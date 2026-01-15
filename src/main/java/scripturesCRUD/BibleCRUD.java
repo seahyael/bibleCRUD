@@ -3,7 +3,6 @@ package scripturesCRUD;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class BibleCRUD implements ICRUD{
@@ -138,5 +137,9 @@ public class BibleCRUD implements ICRUD{
 
         int result = delete(targetId);
         if(result == 0) System.out.print("delete 실패");
+    }
+
+    public void exit(){
+        DBConnection.closeConnection();
     }
 }

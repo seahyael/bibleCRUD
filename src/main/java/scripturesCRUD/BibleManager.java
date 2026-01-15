@@ -13,7 +13,10 @@ public class BibleManager {
             int menu = s.nextInt();
             s.nextLine();
 
-            if(menu == 0) break;
+            if(menu == 0) {
+                bibleCRUD.exit();
+                break;
+            }
 
             if(menu == 2){
                 bibleCRUD.listAll();
