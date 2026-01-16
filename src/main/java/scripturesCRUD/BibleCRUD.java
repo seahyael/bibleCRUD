@@ -105,6 +105,10 @@ public class BibleCRUD implements ICRUD{
         listAll();
         System.out.print("favorite 변경하고 싶은 말씀?");
         int target = s.nextInt();
+        if(target < 1 || target > list.size()){
+            System.out.println("잘못된 번호입니다.");
+            return;
+        }
         Bible targetScripture = list.get(target - 1);
         int targetId = targetScripture.getId();
 
@@ -132,6 +136,11 @@ public class BibleCRUD implements ICRUD{
         listAll();
         System.out.print("삭제하고 싶은 말씀?");
         int target = s.nextInt();
+        if(target < 1 || target > list.size()){
+            System.out.println("잘못된 번호입니다.");
+            return;
+        }
+
         Bible targetScripture = list.get(target - 1);
         int targetId = targetScripture.getId();
 
