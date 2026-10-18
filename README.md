@@ -1,6 +1,6 @@
 # Bible CRUD Practice
 
-2026 Java Web App을 만들기 전에 CRUD의 기본 흐름을 익히려고 만든 데이터 관리 연습 프로젝트입니다.
+2026 Java Bible Web App을 만들기 전에 CRUD의 기본 흐름을 익히려고 만든 데이터 관리 연습 프로젝트입니다.
 
 ## 주요 기능
 
